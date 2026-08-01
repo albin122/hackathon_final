@@ -1,4 +1,4 @@
-/* AI Pregnancy Risk Prediction Engine UI - Matched to Modern Healthcare Clinical Attribution UI */
+/* AI Pregnancy Risk Prediction Engine UI - Dedicated Gemini AI Disease Risk Predictor */
 import { store } from '../state.js';
 import { calculateRiskScores } from '../ai/riskEngine.js';
 
@@ -16,9 +16,9 @@ export function renderRiskEngineUI() {
   const anemia = geminiAssessmentResult?.anemia || patient.riskScores?.anemia || baseScores.anemia;
 
   // Determine Possibility to Occur Status
-  const preeclampsiaPossibility = (preeclampsia.score || 15) >= 50 ? "POSSIBLE TO OCCUR" : "NOT LIKELY TO OCCUR";
-  const gdmPossibility = (gdm.score || 20) >= 50 ? "POSSIBLE TO OCCUR" : "NOT LIKELY TO OCCUR";
-  const anemiaPossibility = (anemia.score || 15) >= 50 ? "POSSIBLE TO OCCUR" : "NOT LIKELY TO OCCUR";
+  const preeclampsiaPossibility = (preeclampsia.score || 15) >= 40 ? "POSSIBLE TO OCCUR" : "NOT LIKELY TO OCCUR";
+  const gdmPossibility = (gdm.score || 20) >= 40 ? "POSSIBLE TO OCCUR" : "NOT LIKELY TO OCCUR";
+  const anemiaPossibility = (anemia.score || 15) >= 40 ? "POSSIBLE TO OCCUR" : "NOT LIKELY TO OCCUR";
 
   return `
     <div style="display:flex; flex-direction:column; gap:1.5rem;">
@@ -148,127 +148,104 @@ export function renderRiskEngineUI() {
           </p>
           <strong style="color:#0F766E; display:block; margin-bottom:0.2rem;">Recommended Next Steps:</strong>
           <p style="margin:0; color:#475569;">
-            ${geminiAssessmentResult?.clinicalRecommendation || `Maintain routine daily vitals logging and scheduled antenatal check-ins.`}
+            ${geminiAssessmentResult?.clinicalRecommendation || `Maintain routine prenatal vitals logging and consult your obstetrician for any unexpected symptom shifts.`}
           </p>
         </div>
       </div>
 
-      <!-- 3-Column Detailed Risk Attribution Cards Grid -->
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap:1.5rem;">
+      <!-- Feature Attribution Breakdown -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
         
-        <!-- PREECLAMPSIA CARD -->
-        ${renderRiskCard("PREECLAMPSIA", preeclampsia.level === 'High' ? 'High Risk' : preeclampsia.level === 'Moderate' ? 'Moderate Risk' : 'Low Risk', preeclampsia.score || 15, preeclampsia.level || "Low", preeclampsia.confidence || 0.95, preeclampsia.topFactors || [
-          { factor: "Normal BP", impact: 80, color: "#10B981" }
-        ], preeclampsia.level ? preeclampsia.level.toLowerCase() : "low")}
-
-        <!-- GESTATIONAL DIABETES CARD -->
-        ${renderRiskCard("GESTATIONAL DIABETES", gdm.level === 'High' ? 'High Risk' : gdm.level === 'Moderate' ? 'Moderate Risk' : 'Low Risk', gdm.score || 20, gdm.level || "Low", gdm.confidence || 0.92, gdm.topFactors || [
-          { factor: "OGTT Fasting Glucose > 140 mg/dL", impact: 60, color: "#F59E0B" },
-          { factor: "Family Diabetes History", impact: 40, color: "#FBBF24" }
-        ], gdm.level ? gdm.level.toLowerCase() : "low")}
-
-        <!-- ANEMIA RISK CARD -->
-        ${renderRiskCard("ANEMIA RISK", anemia.level === 'High' ? 'High Risk' : anemia.level === 'Moderate' ? 'Moderate Risk' : 'Low Risk', anemia.score || 15, anemia.level || "Low", anemia.confidence || 0.94, anemia.topFactors || [
-          { factor: "Hemoglobin 11.5 g/dL", impact: 90, color: "#10B981" }
-        ], anemia.level ? anemia.level.toLowerCase() : "low")}
-
-      </div>
-
-      <!-- Doctor Clinical Override Callout if active -->
-      ${patient.clinicalOverride && patient.clinicalOverride.isOverridden ? `
-        <div style="background:#FFFBEB; border-left:5px solid #F59E0B; border-radius:14px; padding:1.25rem; margin-top:0.5rem;">
-          <h4 style="color:#B45309; margin-bottom:0.25rem; font-weight:800;">Doctor Clinical Override Active</h4>
-          <p style="font-size:0.9rem; color:#78350F; margin:0;">${patient.clinicalOverride.notes}</p>
-          <span style="font-size:0.75rem; color:#A16207; display:block; margin-top:0.4rem;">Updated by Dr. Sharma</span>
-        </div>
-      ` : ''}
-
-    </div>
-  `;
-}
-
-function renderRiskCard(tag, mainTitle, score, level, confidenceVal, factors, levelType) {
-  const confPercent = Math.round(confidenceVal * 100);
-  const isModerate = levelType === "moderate" || level === "Moderate";
-  const isHigh = levelType === "high" || level === "High";
-
-  const borderColor = isHigh ? "#FECDD3" : isModerate ? "#FED7AA" : "#BBF7D0";
-  const bgColor = isHigh ? "#FFF1F2" : isModerate ? "#FFFBEB" : "#F0FDF4";
-
-  const badgeBg = isHigh ? "#FEE2E2" : isModerate ? "#FEF3C7" : "#DCFCE7";
-  const badgeColor = isHigh ? "#991B1B" : isModerate ? "#92400E" : "#166534";
-
-  const strokeColor = isHigh ? "#EF4444" : isModerate ? "#F59E0B" : "#10B981";
-
-  const circumference = 2 * Math.PI * 34;
-  const strokeDashoffset = circumference - (score / 100) * circumference;
-
-  return `
-    <div style="background:${bgColor}; border:2px solid ${borderColor}; border-radius:24px; padding:1.5rem; display:flex; flex-direction:column; justify-space-between; gap:1.25rem; box-shadow:0 4px 15px rgba(0,0,0,0.02);">
-      
-      <!-- Top Row: Tag & Badge -->
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size:0.75rem; font-weight:800; color:#64748B; letter-spacing:0.5px; text-transform:uppercase;">${tag}</span>
-        <span style="background:${badgeBg}; color:${badgeColor}; font-size:0.75rem; font-weight:800; padding:0.25rem 0.75rem; border-radius:999px; text-transform:uppercase;">
-          ${level}
-        </span>
-      </div>
-
-      <!-- Main Title -->
-      <h3 style="font-size:1.6rem; font-weight:800; color:#0F172A; margin:-0.5rem 0 0 0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-        ${mainTitle}
-      </h3>
-
-      <!-- Gauge & Info Row -->
-      <div style="display:flex; align-items:center; gap:1.25rem;">
-        
-        <!-- Circular Donut Gauge -->
-        <div style="position:relative; width:84px; height:84px; flex-shrink:0;">
-          <svg viewBox="0 0 80 80" style="transform:rotate(-90deg); width:100%; height:100%;">
-            <circle cx="40" cy="40" r="34" fill="none" stroke="#E2E8F0" stroke-width="8"/>
-            <circle cx="40" cy="40" r="34" fill="none" stroke="${strokeColor}" stroke-width="8"
-                    stroke-dasharray="${circumference}" stroke-dashoffset="${strokeDashoffset}"
-                    stroke-linecap="round" />
-          </svg>
-          <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-            <span style="font-size:1.2rem; font-weight:800; color:#0F172A; line-height:1;">${score}%</span>
-            <span style="font-size:0.62rem; font-weight:800; color:#64748B; text-transform:uppercase; margin-top:2px;">SCORE</span>
-          </div>
-        </div>
-
-        <!-- AI Confidence Details -->
-        <div style="display:flex; flex-direction:column; gap:0.2rem; font-size:0.82rem; color:#475569;">
-          <div>AI Confidence: <strong style="color:#0F172A;">${confPercent}%</strong></div>
-          <div style="color:#94A3B8; font-size:0.75rem;">Model: XGBoost-v1.4</div>
-          <div style="color:#0284C7; font-weight:700; cursor:pointer; font-size:0.8rem; margin-top:0.15rem;" class="btn-toggle-explain">
-            Why this score? ▼
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Divider -->
-      <div style="height:1px; background:#E2E8F0; width:100%;"></div>
-
-      <!-- Top Contributing Factors -->
-      <div>
-        <div style="font-size:0.75rem; font-weight:800; color:#64748B; letter-spacing:0.5px; text-transform:uppercase; margin-bottom:0.75rem;">
-          TOP CONTRIBUTING FACTORS
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:0.75rem;">
-          ${factors.map(f => `
+        <!-- Preeclampsia Card -->
+        <div class="card" style="background:#FFFFFF; border-radius:20px; padding:1.5rem; border:1px solid #E2E8F0; display:flex; flex-direction:column; gap:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700; color:#1E293B; margin-bottom:0.3rem;">
-                <span>${f.factor}</span>
-                <span style="color:${f.color || strokeColor}; font-weight:800;">+${f.impact}%</span>
-              </div>
-              <div style="height:8px; width:100%; background:#E2E8F0; border-radius:999px; overflow:hidden;">
-                <div style="height:100%; width:${f.impact}%; background:${f.color || strokeColor}; border-radius:999px;"></div>
-              </div>
+              <span style="font-size:0.75rem; font-weight:800; color:#64748B; text-transform:uppercase;">Preeclampsia Model</span>
+              <h3 style="font-size:1.15rem; font-weight:800; color:#0F172A; margin-top:0.15rem;">Preeclampsia Risk</h3>
             </div>
-          `).join('')}
+            <span class="badge ${preeclampsia.level === 'High' ? 'badge-high' : preeclampsia.level === 'Moderate' ? 'badge-medium' : 'badge-low'}">
+              ${preeclampsia.level || 'Low'} Risk
+            </span>
+          </div>
+
+          <div style="display:flex; align-items:baseline; gap:0.5rem;">
+            <span style="font-size:2.2rem; font-weight:900; color:${preeclampsia.level === 'High' ? '#DC2626' : preeclampsia.level === 'Moderate' ? '#D97706' : '#059669'};">
+              ${preeclampsia.score || 15}%
+            </span>
+            <span style="font-size:0.8rem; color:#64748B;">Confidence: ${Math.round((preeclampsia.confidence || 0.95) * 100)}%</span>
+          </div>
+
+          <div style="background:#F8FAFC; border-radius:12px; padding:0.85rem; font-size:0.8rem;">
+            <strong style="color:#334155; display:block; margin-bottom:0.4rem;">Top Clinical Attribution Factors:</strong>
+            ${(preeclampsia.topFactors || [{ factor: "Normal BP", impact: 80 }]).map(f => `
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                <span style="color:#475569;">${f.factor}</span>
+                <span style="font-weight:700; color:#0284C7;">+${f.impact}%</span>
+              </div>
+            `).join('')}
+          </div>
         </div>
+
+        <!-- Gestational Diabetes Card -->
+        <div class="card" style="background:#FFFFFF; border-radius:20px; padding:1.5rem; border:1px solid #E2E8F0; display:flex; flex-direction:column; gap:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span style="font-size:0.75rem; font-weight:800; color:#64748B; text-transform:uppercase;">GDM Model</span>
+              <h3 style="font-size:1.15rem; font-weight:800; color:#0F172A; margin-top:0.15rem;">Gestational Diabetes</h3>
+            </div>
+            <span class="badge ${gdm.level === 'High' ? 'badge-high' : gdm.level === 'Moderate' ? 'badge-medium' : 'badge-low'}">
+              ${gdm.level || 'Low'} Risk
+            </span>
+          </div>
+
+          <div style="display:flex; align-items:baseline; gap:0.5rem;">
+            <span style="font-size:2.2rem; font-weight:900; color:${gdm.level === 'High' ? '#DC2626' : gdm.level === 'Moderate' ? '#D97706' : '#059669'};">
+              ${gdm.score || 20}%
+            </span>
+            <span style="font-size:0.8rem; color:#64748B;">Confidence: ${Math.round((gdm.confidence || 0.92) * 100)}%</span>
+          </div>
+
+          <div style="background:#F8FAFC; border-radius:12px; padding:0.85rem; font-size:0.8rem;">
+            <strong style="color:#334155; display:block; margin-bottom:0.4rem;">Top Clinical Attribution Factors:</strong>
+            ${(gdm.topFactors || [{ factor: "Normal Glucose", impact: 80 }]).map(f => `
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                <span style="color:#475569;">${f.factor}</span>
+                <span style="font-weight:700; color:#0284C7;">+${f.impact}%</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Anemia Card -->
+        <div class="card" style="background:#FFFFFF; border-radius:20px; padding:1.5rem; border:1px solid #E2E8F0; display:flex; flex-direction:column; gap:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span style="font-size:0.75rem; font-weight:800; color:#64748B; text-transform:uppercase;">Hemoglobin Model</span>
+              <h3 style="font-size:1.15rem; font-weight:800; color:#0F172A; margin-top:0.15rem;">Anemia Risk</h3>
+            </div>
+            <span class="badge ${anemia.level === 'High' ? 'badge-high' : anemia.level === 'Moderate' ? 'badge-medium' : 'badge-low'}">
+              ${anemia.level || 'Low'} Risk
+            </span>
+          </div>
+
+          <div style="display:flex; align-items:baseline; gap:0.5rem;">
+            <span style="font-size:2.2rem; font-weight:900; color:${anemia.level === 'High' ? '#DC2626' : anemia.level === 'Moderate' ? '#D97706' : '#059669'};">
+              ${anemia.score || 15}%
+            </span>
+            <span style="font-size:0.8rem; color:#64748B;">Confidence: ${Math.round((anemia.confidence || 0.94) * 100)}%</span>
+          </div>
+
+          <div style="background:#F8FAFC; border-radius:12px; padding:0.85rem; font-size:0.8rem;">
+            <strong style="color:#334155; display:block; margin-bottom:0.4rem;">Top Clinical Attribution Factors:</strong>
+            ${(anemia.topFactors || [{ factor: "Hemoglobin Optimal", impact: 90 }]).map(f => `
+              <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                <span style="color:#475569;">${f.factor}</span>
+                <span style="font-weight:700; color:#0284C7;">+${f.impact}%</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
       </div>
 
     </div>
@@ -276,25 +253,25 @@ function renderRiskCard(tag, mainTitle, score, level, confidenceVal, factors, le
 }
 
 export function bindRiskEngineEvents() {
-  const patient = store.getActivePatient();
   const formPredict = document.getElementById("vitals-predict-form");
+  const btnTestGemini = document.getElementById("btn-test-gemini-ai");
   const btnRecalc = document.getElementById("btn-recalc-risk");
+  const patient = store.getActivePatient();
 
   function runPrediction(vitalsObj) {
-    // Local calculation fallback
-    const sys = vitalsObj.bpSystolic;
-    const dia = vitalsObj.bpDiastolic;
-    const gluc = vitalsObj.fastingGlucose;
-    const hb = vitalsObj.hemoglobin;
+    const sys = parseInt(vitalsObj.bpSystolic) || 120;
+    const dia = parseInt(vitalsObj.bpDiastolic) || 80;
+    const gluc = parseInt(vitalsObj.fastingGlucose) || 95;
+    const hb = parseFloat(vitalsObj.hemoglobin) || 11.5;
 
-    const preeclampsiaScore = sys >= 140 || dia >= 90 ? 78 : sys >= 130 ? 45 : 15;
-    const preeclampsiaLevel = preeclampsiaScore >= 50 ? "High" : preeclampsiaScore >= 30 ? "Moderate" : "Low";
+    const preeclampsiaLevel = (sys >= 140 || dia >= 90) ? "High" : (sys >= 130 || dia >= 85) ? "Moderate" : "Low";
+    const preeclampsiaScore = (sys >= 140 || dia >= 90) ? 78 : (sys >= 130 || dia >= 85) ? 55 : 15;
 
+    const gdmLevel = gluc >= 140 ? "High" : gluc >= 110 ? "Moderate" : "Low";
     const gdmScore = gluc >= 140 ? 82 : gluc >= 110 ? 65 : 20;
-    const gdmLevel = gdmScore >= 50 ? "High" : gdmScore >= 30 ? "Moderate" : "Low";
 
-    const anemiaScore = hb < 10.0 ? 85 : hb < 11.0 ? 48 : 15;
-    const anemiaLevel = anemiaScore >= 50 ? "High" : anemiaScore >= 30 ? "Moderate" : "Low";
+    const anemiaLevel = hb < 10.0 ? "High" : hb < 11.0 ? "Moderate" : "Low";
+    const anemiaScore = hb < 10.0 ? 85 : hb < 11.0 ? 55 : 15;
 
     return {
       preeclampsia: {
@@ -320,47 +297,63 @@ export function bindRiskEngineEvents() {
     };
   }
 
-  if (formPredict) {
-    formPredict.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const sys = parseInt(document.getElementById("risk-input-sys").value);
-      const dia = parseInt(document.getElementById("risk-input-dia").value);
-      const gluc = parseInt(document.getElementById("risk-input-gluc").value);
-      const hb = parseFloat(document.getElementById("risk-input-hb").value);
+  async function executePrediction() {
+    const sysInput = document.getElementById("risk-input-sys");
+    const diaInput = document.getElementById("risk-input-dia");
+    const glucInput = document.getElementById("risk-input-gluc");
+    const hbInput = document.getElementById("risk-input-hb");
 
-      const vitalsObj = { bpSystolic: sys, bpDiastolic: dia, fastingGlucose: gluc, hemoglobin: hb };
+    const sys = sysInput ? parseInt(sysInput.value) : 120;
+    const dia = diaInput ? parseInt(diaInput.value) : 80;
+    const gluc = glucInput ? parseInt(glucInput.value) : 95;
+    const hb = hbInput ? parseFloat(hbInput.value) : 11.5;
 
-      isAnalyzingGemini = true;
-      store.notify();
+    const vitalsObj = { bpSystolic: sys, bpDiastolic: dia, fastingGlucose: gluc, hemoglobin: hb };
 
-      try {
-        const res = await fetch("/api/risk/assess", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ vitals: vitalsObj, gestationalWeek: patient.gestationalWeek, medicalHistory: patient.medicalHistory })
-        });
+    isAnalyzingGemini = true;
+    store.notify();
 
-        const data = await res.json();
-        if (data && data.assessment) {
-          geminiAssessmentResult = data.assessment;
-          store.updatePatientVitals(patient.id, vitalsObj);
-          if (data.assessment.preeclampsia) {
-            store.updateRiskScores(patient.id, data.assessment);
-          }
-        } else {
-          geminiAssessmentResult = runPrediction(vitalsObj);
-          store.updatePatientVitals(patient.id, vitalsObj);
-          store.updateRiskScores(patient.id, geminiAssessmentResult);
+    try {
+      const res = await fetch("/api/risk/assess", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ vitals: vitalsObj, gestationalWeek: patient.gestationalWeek, medicalHistory: patient.medicalHistory })
+      });
+
+      const data = await res.json();
+      if (data && data.assessment) {
+        geminiAssessmentResult = data.assessment;
+        store.updatePatientVitals(patient.id, vitalsObj);
+        if (data.assessment.preeclampsia) {
+          store.updateRiskScores(patient.id, data.assessment);
         }
-      } catch (err) {
-        console.warn("Gemini API endpoint fallback:", err);
+      } else {
         geminiAssessmentResult = runPrediction(vitalsObj);
         store.updatePatientVitals(patient.id, vitalsObj);
         store.updateRiskScores(patient.id, geminiAssessmentResult);
-      } finally {
-        isAnalyzingGemini = false;
-        store.notify();
       }
+    } catch (err) {
+      console.warn("Gemini API endpoint fallback:", err);
+      geminiAssessmentResult = runPrediction(vitalsObj);
+      store.updatePatientVitals(patient.id, vitalsObj);
+      store.updateRiskScores(patient.id, geminiAssessmentResult);
+    } finally {
+      isAnalyzingGemini = false;
+      store.notify();
+    }
+  }
+
+  if (formPredict) {
+    formPredict.addEventListener("submit", (e) => {
+      e.preventDefault();
+      executePrediction();
+    });
+  }
+
+  if (btnTestGemini) {
+    btnTestGemini.addEventListener("click", (e) => {
+      e.preventDefault();
+      executePrediction();
     });
   }
 
@@ -376,11 +369,4 @@ export function bindRiskEngineEvents() {
       }, 500);
     });
   }
-
-  const explainBtns = document.querySelectorAll(".btn-toggle-explain");
-  explainBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      alert("XGBoost-v1.4 & Gemini Medical Flash Explanation:\n\nFeatures are evaluated using SHAP additive feature values cross-referenced against Gemini Clinical Guidance.");
-    });
-  });
 }
