@@ -1,178 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real-Time OCR Blood Test Report Analyzer — Nurtura Health</title>
-  <meta name="description" content="Real-time optical character recognition and AI blood test report analyzer.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NURTURA | Compassionate Maternal Health & AI Platform</title>
+  <meta name="description" content="Nurtura delivers personalized pregnancy risk prediction, vitals forecasting, AI nutrition planning, document OCR intelligence, and symptom triage for expectant mothers.">
+  <meta name="theme-color" content="#90494e">
+
+  <!-- Google Fonts: Playfair Display for Headlines, Manrope for Body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tesseract.js Browser CDN for 100% In-Browser Optical Character Recognition -->
+  <!-- Chart.js for Time-Series Vitals Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Tesseract.js Browser CDN for Real-Time Optical Character Recognition -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <!-- Nurtura Design System & Layout CSS -->
+  <link rel="stylesheet" href="./css/design-system.css">
+  <link rel="stylesheet" href="./css/patient.css">
+  <link rel="stylesheet" href="./css/doctor.css">
+  <link rel="stylesheet" href="./css/landing.css">
 </head>
 <body>
 
-  <!-- App Header -->
-  <header class="app-header">
-    <div class="header-container">
-      <div class="brand-logo">
-        <div class="logo-icon">N</div>
-        <div>
-          <h1 class="logo-title">Nurtura Real-Time OCR Intelligence</h1>
-          <p class="logo-subtitle">Live Optical Image Reader + AI Diagnostic Analyzer</p>
-        </div>
-      </div>
-      <div class="header-badge">
-        <span class="pulse-dot"></span> Live Photo OCR Active
-      </div>
-    </div>
-  </header>
+  <!-- SPA Mount Point -->
+  <div id="app-root"></div>
 
-  <main class="main-container">
-    
-    <!-- Hero / Upload Section -->
-    <section class="upload-section card">
-      <div class="section-header">
-        <h2>Upload Blood Test Report Photo</h2>
-        <p>Select any medical report image (PNG, JPG, WEBP) or PDF to extract exact test parameters in real-time.</p>
-      </div>
-
-      <!-- Drag and Drop Zone -->
-      <div class="dropzone" id="file-dropzone">
-        <input type="file" id="file-input" accept="image/png, image/jpeg, image/jpg, image/webp, application/pdf" class="file-input-hidden">
-        
-        <div class="dropzone-content" id="dropzone-idle">
-          <div class="upload-icon">📷</div>
-          <h3>Drag & Drop your Report Photo here</h3>
-          <p>or <span class="browse-link">click to choose image from your computer</span></p>
-          <div class="file-format-tags">
-            <span class="tag">PNG</span>
-            <span class="tag">JPG / JPEG</span>
-            <span class="tag">WEBP</span>
-            <span class="tag">PDF</span>
-          </div>
-        </div>
-
-        <div class="file-selected-info" id="file-selected-box" style="display:none;">
-          <div class="selected-file-details">
-            <span class="file-icon" id="selected-file-icon">🖼️</span>
-            <div>
-              <h4 id="selected-file-name">uploaded_photo.jpg</h4>
-              <p id="selected-file-size">1.4 MB</p>
-            </div>
-          </div>
-          <button type="button" class="btn-remove-file" id="btn-remove-file">✕ Change Photo</button>
-        </div>
-      </div>
-
-      <div class="action-bar">
-        <button id="btn-analyze" class="btn btn-primary btn-lg" disabled>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          Read Details From Uploaded Photo
-        </button>
-      </div>
-    </section>
-
-    <!-- Dynamic Loading Progress Indicator -->
-    <div class="loading-container card" id="loading-spinner-card" style="display:none;">
-      <div class="spinner"></div>
-      <h3 id="step-title">Step 1: Reading Text From Uploaded Photo...</h3>
-      <p id="step-description">Scanning image canvas with Tesseract OCR engine</p>
-      
-      <div style="width:100%; max-width:320px; background:var(--bg-surface-elevated); height:10px; border-radius:5px; overflow:hidden; margin-top:0.5rem;">
-        <div id="ocr-progress-bar" style="height:100%; width:15%; background:linear-gradient(90deg, var(--brand-primary), var(--brand-secondary)); transition:width 0.2s ease;"></div>
-      </div>
-
-      <div class="progress-beam" style="margin-top:0.75rem;"></div>
-    </div>
-
-    <!-- Image Preview Box -->
-    <div class="card" id="image-preview-card" style="display:none;">
-      <h4 style="margin-bottom:0.75rem;">Uploaded Image Scan Preview</h4>
-      <div style="max-height:300px; overflow:hidden; border-radius:var(--radius-md); border:1px solid var(--border-color); display:flex; justify-content:center; background:#000;">
-        <img id="uploaded-photo-preview" src="" alt="Uploaded Report Photo" style="max-height:300px; width:auto; object-fit:contain;">
-      </div>
-    </div>
-
-    <!-- Error Alert Box -->
-    <div class="error-card" id="error-alert-box" style="display:none;">
-      <div class="error-icon">⚠️</div>
-      <div>
-        <h4 id="error-title">Analysis Notice</h4>
-        <p id="error-message">An error occurred while reading the photo.</p>
-      </div>
-    </div>
-
-    <!-- Analysis Results Section -->
-    <section class="results-section" id="results-container" style="display:none;">
-      
-      <!-- Patient & Report Summary Card -->
-      <div class="card patient-summary-card">
-        <div class="summary-header">
-          <div>
-            <span class="badge badge-primary">Photo OCR Extraction Report</span>
-            <h2 id="patient-name">Patient: Extracted Medical Record</h2>
-            <p id="patient-date" style="color:var(--text-secondary); font-size:0.9rem;">Scan Timestamp: Real-time</p>
-          </div>
-          <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Print Report</button>
-        </div>
-
-        <div class="summary-box">
-          <h4>Clinical Summary & Insights</h4>
-          <p id="summaryText">Loading summary...</p>
-        </div>
-      </div>
-
-      <!-- Dynamic Extracted Fields Container -->
-      <div class="card table-card" style="padding:1.5rem;">
-        <div id="extractedFieldsContainer">
-          <!-- Dynamically populated by displayResults(data) -->
-        </div>
-      </div>
-
-      <!-- Raw OCR Text Log Collapsible -->
-      <div class="card" style="background:var(--bg-surface-elevated);">
-        <details>
-          <summary style="font-weight:700; font-size:0.9rem; cursor:pointer; color:var(--brand-primary);">
-            🔍 View Raw Extracted Photo Text Stream
-          </summary>
-          <pre id="raw-ocr-text-box" style="margin-top:0.75rem; padding:0.75rem; background:var(--bg-surface); border-radius:var(--radius-sm); font-size:0.8rem; white-space:pre-wrap; font-family:monospace; max-height:200px; overflow-y:auto; border:1px solid var(--border-color);"></pre>
-        </details>
-      </div>
-
-      <!-- Recommendations Section -->
-      <div class="card insight-card border-green">
-        <div class="card-title">
-          <span class="icon">🥗</span>
-          <h3>Actionable Nutrition & Lifestyle Guidance</h3>
-        </div>
-        <ul class="bullet-list" id="recommendations-list">
-          <!-- Dynamically populated -->
-        </ul>
-      </div>
-
-      <!-- Medical Disclaimer Box -->
-      <div class="card disclaimer-card">
-        <div class="disclaimer-icon">⚖️</div>
-        <div>
-          <h4>Medical Disclaimer Notice</h4>
-          <p id="medical-disclaimer-text">
-            This automated OCR report analysis is generated for educational assistance and clinical decision-support purposes only. Please consult your physician for formal diagnostic evaluation.
-          </p>
-        </div>
-      </div>
-
-    </section>
-
-  </main>
-
-  <footer class="app-footer">
-    <p>© 2026 Nurtura AI Health • Real-Time In-Browser Optical Character Recognition</p>
-  </footer>
-
-  <script src="./app.js"></script>
+  <!-- Application Logic -->
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
