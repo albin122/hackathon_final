@@ -49,11 +49,20 @@ export function renderDocumentUI() {
         </div>
       </div>
 
-      <!-- Clean Dedicated Header: Blood & Lab Report OCR Scanner -->
-      <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:0.6rem 1rem; display:flex; align-items:center; justify-space-between;">
-        <span style="font-weight:800; font-size:0.9rem; color:#0F766E;">
-          🧪 Dedicated Scanner Mode: Blood Test Reports (CBC / LFT / KFT / Lipid / Glucose)
-        </span>
+      <!-- Document Category Selector Tabs -->
+      <div style="display:flex; gap:0.5rem; background:#F1F5F9; padding:0.35rem; border-radius:14px; border:1px solid #E2E8F0; overflow-x:auto;">
+        <button id="cat-tab-lab" class="btn btn-sm ${activeCategory === 'lab' ? 'btn-primary' : 'btn-secondary'}" style="flex:1; padding:0.6rem; font-weight:800;">
+          🧪 Lab Reports (CBC / LFT / Glucose)
+        </button>
+        <button id="cat-tab-prescription" class="btn btn-sm ${activeCategory === 'prescription' ? 'btn-primary' : 'btn-secondary'}" style="flex:1; padding:0.6rem; font-weight:800;">
+          💊 Doctor's Prescription
+        </button>
+        <button id="cat-tab-summary" class="btn btn-sm ${activeCategory === 'summary' ? 'btn-primary' : 'btn-secondary'}" style="flex:1; padding:0.6rem; font-weight:800;">
+          📋 Discharge Summary / Notes
+        </button>
+        <button id="cat-tab-card" class="btn btn-sm ${activeCategory === 'card' ? 'btn-primary' : 'btn-secondary'}" style="flex:1; padding:0.6rem; font-weight:800;">
+          💳 Health ID / ABHA Card
+        </button>
       </div>
 
       <!-- Toolbar & Upload Action Bar -->
@@ -300,12 +309,32 @@ export function bindDocumentEvents() {
   const btnSyncAbha = document.getElementById("btn-sync-abha-record");
   const btnExportFhir = document.getElementById("btn-export-fhir-json");
 
+  const catLab = document.getElementById("cat-tab-lab");
+  const catPrescription = document.getElementById("cat-tab-prescription");
+  const catSummary = document.getElementById("cat-tab-summary");
+  const catCard = document.getElementById("cat-tab-card");
+
   const studioFormatted = document.getElementById("tab-studio-formatted");
   const studioRaw = document.getElementById("tab-studio-raw");
   const studioFhir = document.getElementById("tab-studio-fhir");
 
   const btnGenerateInsights = document.getElementById("btn-generate-ai-insights");
   const patient = store.getActivePatient();
+
+  // Category Selector Tabs
+  [
+    { btn: catLab, cat: 'lab' },
+    { btn: catPrescription, cat: 'prescription' },
+    { btn: catSummary, cat: 'summary' },
+    { btn: catCard, cat: 'card' }
+  ].forEach(item => {
+    if (item.btn) {
+      item.btn.addEventListener("click", () => {
+        activeCategory = item.cat;
+        store.notify();
+      });
+    }
+  });
 
   // Studio View Tabs
   if (studioFormatted) studioFormatted.addEventListener("click", () => { activeViewTab = "formatted"; store.notify(); });

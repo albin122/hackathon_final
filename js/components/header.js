@@ -1,4 +1,4 @@
-/* Header Component */
+/* Header Component with Role Switcher & Sign Out */
 import { store } from '../state.js';
 
 export function renderHeader() {
@@ -22,12 +22,22 @@ export function renderHeader() {
           </div>
         </div>
 
-        <!-- Right Controls: Logged In Account Badge, Role Switcher, Sign Out -->
+        <!-- Right Controls: Logged In Account Badge, Role Switcher (Mother / Doctor), Sign Out -->
         <div style="display:flex; align-items:center; gap:0.85rem;">
           
+          ${activeRole !== 'landing' ? `
             <div style="display:flex; align-items:center; gap:0.5rem; background:var(--brand-secondary); padding:0.35rem 0.85rem; border-radius:9999px; border:1px solid rgba(144, 73, 78, 0.15);">
-              <span style="font-size:0.9rem;">🤰</span>
-              <span style="font-family:'Manrope', sans-serif; font-size:0.85rem; font-weight:700; color:var(--brand-primary);">${currentUser.name || 'Priya Sharma'}</span>
+              <span style="font-size:0.9rem;">${activeRole === 'doctor' ? '🩺' : '🤰'}</span>
+              <span style="font-family:'Manrope', sans-serif; font-size:0.85rem; font-weight:700; color:var(--brand-primary);">${activeRole === 'doctor' ? 'Dr. Ananya Sen' : currentUser.name || 'Priya Sharma'}</span>
+            </div>
+
+            <div style="display:flex; background:var(--bg-surface-variant); padding:0.2rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+              <button id="btn-role-patient" class="btn btn-sm ${activeRole === 'patient' ? 'btn-primary' : ''}" style="border:none; padding:0.35rem 0.85rem; font-size:0.8rem;">
+                Mother
+              </button>
+              <button id="btn-role-doctor" class="btn btn-sm ${activeRole === 'doctor' ? 'btn-primary' : ''}" style="border:none; padding:0.35rem 0.85rem; font-size:0.8rem;">
+                Doctor
+              </button>
             </div>
 
             <button id="btn-header-signout" class="btn btn-secondary btn-sm" style="font-size:0.8rem; border-radius:8px;">

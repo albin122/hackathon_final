@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>NURTURA | Compassionate Maternal Health & AI Platform</title>
-  <meta name="description" content="Nurtura delivers personalized pregnancy risk prediction, vitals forecasting, AI nutrition planning, document OCR intelligence, and symptom triage for expectant mothers.">
+  <meta name="description" content="Nurtura delivers personalized pregnancy risk prediction, vitals forecasting, AI nutrition planning, document OCR intelligence, and symptom triage for expectant mothers and obstetricians.">
   <meta name="theme-color" content="#90494e">
 
   <!-- Google Fonts: Playfair Display for Headlines, Manrope for Body -->
@@ -26,10 +26,10 @@
 </head>
 <body>
 
-  <!-- SPA Mount Point with Default Pre-Rendered Maternal Shell -->
+  <!-- SPA Mount Point with Default Pre-Rendered Full Platform Shell -->
   <div id="app-root">
     <header style="background:var(--bg-surface); border-bottom:1px solid var(--border-color); position:sticky; top:0; z-index:900; box-shadow:0 2px 10px rgba(144, 73, 78, 0.05);">
-      <div style="max-width:1240px; margin:0 auto; padding:0.75rem 1.25rem; display:flex; justify-space-between; align-items:center;">
+      <div style="max-width:1240px; margin:0 auto; padding:0.75rem 1.25rem; display:flex; justify-content:space-between; align-items:center;">
         <div style="display:flex; align-items:center; gap:0.75rem;">
           <div style="width:38px; height:38px; border-radius:12px; background:linear-gradient(135deg, #90494e, #e89296); display:flex; align-items:center; justify-content:center; color:#FFF; font-weight:800; font-family:'Playfair Display', serif; font-size:1.2rem;">
             N
@@ -43,6 +43,14 @@
           <div style="display:flex; align-items:center; gap:0.5rem; background:#fdf8f8; padding:0.35rem 0.85rem; border-radius:9999px; border:1px solid rgba(144, 73, 78, 0.15);">
             <span style="font-size:0.9rem;">🤰</span>
             <span style="font-family:'Manrope', sans-serif; font-size:0.85rem; font-weight:700; color:#90494e;">Priya Sharma</span>
+          </div>
+          <div style="display:flex; background:var(--bg-surface-variant); padding:0.2rem; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+            <button id="btn-role-patient" class="btn btn-sm btn-primary" style="border:none; padding:0.35rem 0.85rem; font-size:0.8rem;">
+              Mother
+            </button>
+            <button id="btn-role-doctor" class="btn btn-sm" style="border:none; padding:0.35rem 0.85rem; font-size:0.8rem;">
+              Doctor
+            </button>
           </div>
         </div>
       </div>
