@@ -1089,7 +1089,7 @@ function getGroundedFallbackTriage(queryText) {
     ];
   } else {
     status = 'ROUTINE CONSULTATION';
-    responseMessage = `Regarding your query "${queryText}": During pregnancy, every new symptom or medication query should be evaluated against your specific gestational week (Week ${patient?.gestationalWeek || 27}). Always verify medication ingredients with your pharmacist or obstetrician before use.`;
+    responseMessage = `Regarding your query "${queryText}": During pregnancy, every new symptom or medication query should be evaluated against your specific gestational week (Week 27). Always verify medication ingredients with your pharmacist or obstetrician before use.`;
     assessment = 'General maternal health inquiry evaluated against gestational trimester safety guidelines.';
     action = 'Track symptom duration and discuss any persistent or worsening patterns at your next antenatal visit.';
     followUps = [
