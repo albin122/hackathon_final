@@ -277,6 +277,28 @@ class Store {
     }
   }
 
+  updatePatientVitals(patientId, vitalsObj) {
+    const patient = this.patients.find(p => p.id === patientId) || this.getActivePatient();
+    if (patient && vitalsObj) {
+      patient.currentVitals = {
+        ...patient.currentVitals,
+        ...vitalsObj
+      };
+    }
+  }
+
+  updateRiskScores(patientId, assessmentObj) {
+    const patient = this.patients.find(p => p.id === patientId) || this.getActivePatient();
+    if (patient && assessmentObj) {
+      if (!patient.riskScores) patient.riskScores = {};
+      if (assessmentObj.preeclampsia) patient.riskScores.preeclampsia = assessmentObj.preeclampsia;
+      if (assessmentObj.gestationalDiabetes) patient.riskScores.gestationalDiabetes = assessmentObj.gestationalDiabetes;
+      if (assessmentObj.anemia) patient.riskScores.anemia = assessmentObj.anemia;
+      if (assessmentObj.geminiDiagnosisSummary) patient.riskScores.geminiDiagnosisSummary = assessmentObj.geminiDiagnosisSummary;
+      if (assessmentObj.clinicalRecommendation) patient.riskScores.clinicalRecommendation = assessmentObj.clinicalRecommendation;
+    }
+  }
+
   addChatMessage(patientId, message, triggerNotify = true) {
     const patient = this.patients.find(p => p.id === patientId) || this.getActivePatient();
     if (patient) {

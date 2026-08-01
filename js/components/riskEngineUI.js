@@ -80,7 +80,7 @@ export function renderRiskEngineUI() {
           </div>
 
           <div style="grid-column: span 1 / -1;">
-            <button type="submit" id="btn-test-gemini-ai" style="width:100%; padding:0.85rem 1.25rem; border-radius:10px; border:none; background:linear-gradient(135deg, #0284C7, #0F766E); color:#FFF; font-weight:800; font-size:0.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.5rem; box-shadow:0 4px 14px rgba(2, 132, 199, 0.25); transition:all 0.2s ease;">
+            <button type="button" id="btn-test-gemini-ai" style="width:100%; padding:0.85rem 1.25rem; border-radius:10px; border:none; background:linear-gradient(135deg, #0284C7, #0F766E); color:#FFF; font-weight:800; font-size:0.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.5rem; box-shadow:0 4px 14px rgba(2, 132, 199, 0.25); transition:all 0.2s ease;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               ${isAnalyzingGemini ? 'Analyzing Gemini Flash Medical AI...' : '✨ Test & Predict Disease Risk with Gemini AI'}
             </button>
@@ -89,7 +89,7 @@ export function renderRiskEngineUI() {
       </div>
 
       <!-- Explicit Disease Possibility Prediction Outcome Panel -->
-      <div style="background:#FFFFFF; border:2px solid #E2E8F0; border-radius:20px; padding:1.5rem; box-shadow:0 6px 20px rgba(0,0,0,0.03);">
+      <div id="gemini-risk-result-card" style="background:#FFFFFF; border:2px solid #0284C7; border-radius:20px; padding:1.5rem; box-shadow:0 8px 25px rgba(2, 132, 199, 0.15);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
           <div style="display:flex; align-items:center; gap:0.5rem;">
             <span style="font-size:1.4rem;">🤖</span>
@@ -292,8 +292,8 @@ export function bindRiskEngineEvents() {
         confidence: 0.94,
         topFactors: [{ factor: hb < 11.0 ? `Low Hemoglobin (${hb} g/dL)` : `Normal Hemoglobin (${hb} g/dL)`, impact: 90 }]
       },
-      geminiDiagnosisSummary: `Gemini Medical Evaluation (Week ${patient.gestationalWeek || 27}): Parameter check for Systolic ${sys} mmHg, Diastolic ${dia} mmHg, Fasting Glucose ${gluc} mg/dL, and Hemoglobin ${hb} g/dL. Preeclampsia: ${preeclampsiaScore >= 50 ? 'POSSIBLE TO OCCUR' : 'NOT LIKELY TO OCCUR'}. Gestational Diabetes: ${gdmScore >= 50 ? 'POSSIBLE TO OCCUR' : 'NOT LIKELY TO OCCUR'}. Anemia: ${anemiaScore >= 50 ? 'POSSIBLE TO OCCUR' : 'NOT LIKELY TO OCCUR'}.`,
-      clinicalRecommendation: preeclampsiaScore >= 50 ? "Urgent: High blood pressure flagged. Please consult your obstetrician immediately." : gluc >= 140 ? "High glucose flagged. Schedule an oral glucose tolerance test (OGTT)." : hb < 10.5 ? "Low hemoglobin flagged. Increase iron-rich dietary intake and consult your doctor." : "All parameters are within normal maternal tolerance limits. Continue routine monitoring."
+      geminiDiagnosisSummary: `Gemini Medical Evaluation (Week ${patient.gestationalWeek || 27}): Parameter check for Systolic ${sys} mmHg, Diastolic ${dia} mmHg, Fasting Glucose ${gluc} mg/dL, and Hemoglobin ${hb} g/dL. Preeclampsia: ${preeclampsiaScore >= 40 ? 'POSSIBLE TO OCCUR' : 'NOT LIKELY TO OCCUR'}. Gestational Diabetes: ${gdmScore >= 40 ? 'POSSIBLE TO OCCUR' : 'NOT LIKELY TO OCCUR'}. Anemia: ${anemiaScore >= 40 ? 'POSSIBLE TO OCCUR' : 'NOT LIKELY TO OCCUR'}.`,
+      clinicalRecommendation: preeclampsiaScore >= 40 ? "Urgent: High blood pressure flagged. Please consult your obstetrician immediately." : gluc >= 110 ? "High glucose flagged. Schedule an oral glucose tolerance test (OGTT)." : hb < 11.0 ? "Low hemoglobin flagged. Increase iron-rich dietary intake and consult your doctor." : "All parameters are within normal maternal tolerance limits. Continue routine monitoring."
     };
   }
 
@@ -324,9 +324,7 @@ export function bindRiskEngineEvents() {
       if (data && data.assessment) {
         geminiAssessmentResult = data.assessment;
         store.updatePatientVitals(patient.id, vitalsObj);
-        if (data.assessment.preeclampsia) {
-          store.updateRiskScores(patient.id, data.assessment);
-        }
+        store.updateRiskScores(patient.id, data.assessment);
       } else {
         geminiAssessmentResult = runPrediction(vitalsObj);
         store.updatePatientVitals(patient.id, vitalsObj);
@@ -340,6 +338,12 @@ export function bindRiskEngineEvents() {
     } finally {
       isAnalyzingGemini = false;
       store.notify();
+      setTimeout(() => {
+        const resultCard = document.getElementById("gemini-risk-result-card");
+        if (resultCard) {
+          resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 100);
     }
   }
 
