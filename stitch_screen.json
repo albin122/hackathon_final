@@ -1,0 +1,294 @@
+{
+  "screenshot": {
+    "name": "projects/9354865567882531907/files/16353063117652954484",
+    "downloadUrl": "https://lh3.googleusercontent.com/aida/AP1WRLshS2k62At9i4GV3IUcgSKUJI36UPpSjAD4_TGUGnL6Patk0GjkUVjEo9QBaP0O4Pig6qZMyoJUJlGBMBzRUh4mAA4JHul_9H-qgJmX-9WCxFgHxCn0EmPflCPotuzFVq5ENYbFE93YjHVnYAsGDSFPdWIJArNwrjplYgfLOUiO82tK2CsG-F-wIhOAZgzMh9kmJnN5IiIhLdDw9wHc3fbKc855wfc42ZgdNUnxdp4tcUubnCdQH86M8wc"
+  },
+  "htmlCode": {
+    "name": "projects/9354865567882531907/files/10347656379633146625",
+    "downloadUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzAwMDY1N2U4YmFhYzRmNGQwOTM0ZjdhNDkwMGI0NDlmEgsSBxCFiorBtwoYAZIBIwoKcHJvamVjdF9pZBIVQhM5MzU0ODY1NTY3ODgyNTMxOTA3&filename=&opi=89354086",
+    "mimeType": "text/html"
+  },
+  "id": "c9c4a8c64091460db159cd899ff7c58b",
+  "generatedBy": "figaro_agent",
+  "width": "2560",
+  "height": "6550",
+  "title": "NURTURA Landing Page",
+  "prompt": "A beautiful desktop landing page for NURTURA. \n\nHero Section: Use {{DATA:IMAGE:IMAGE_1}} as a large hero background or prominent side image. The headline should be \"NURTURA: Compassionate Care for Your Journey to Motherhood\" with a subheadline \"Expert prenatal and postnatal support tailored to your unique story.\" \n\nKey Sections:\n1. \"Our Services\" - cards for Prenatal Consultations, Trimester Guides, and Postpartum Support.\n2. \"Why Nurtura?\" - text section focusing on trust, expertise, and empathy.\n3. Call to Action: \"Book Your First Consultation\" button.\n\nMaintain the soft pink, white, and warm neutral color palette. Use the Playfair Display font from the design system for headings.",
+  "name": "projects/9354865567882531907/screens/c9c4a8c64091460db159cd899ff7c58b",
+  "theme": {
+    "colorMode": "LIGHT",
+    "font": "PLAYFAIR_DISPLAY",
+    "roundness": "ROUND_EIGHT",
+    "customColor": "#e89296",
+    "headlineFont": "PLAYFAIR_DISPLAY",
+    "bodyFont": "MANROPE",
+    "labelFont": "MANROPE",
+    "namedColors": {
+      "on_secondary_container": "#745f60",
+      "inverse_surface": "#313030",
+      "on_background": "#1c1b1c",
+      "on_secondary_fixed": "#261819",
+      "tertiary_fixed_dim": "#e4bdbf",
+      "on_secondary": "#ffffff",
+      "tertiary_fixed": "#ffdadb",
+      "on_surface": "#1c1b1c",
+      "surface": "#fdf8f8",
+      "surface_variant": "#e6e1e1",
+      "on_secondary_fixed_variant": "#554243",
+      "on_error_container": "#93000a",
+      "tertiary_container": "#c5a1a3",
+      "primary": "#90494e",
+      "secondary_fixed_dim": "#dbc0c1",
+      "on_error": "#ffffff",
+      "surface_container_highest": "#e6e1e1",
+      "primary_container": "#e89296",
+      "surface_dim": "#ddd9d9",
+      "on_tertiary": "#ffffff",
+      "surface_container_low": "#f7f2f2",
+      "inverse_primary": "#ffb3b5",
+      "background": "#fdf8f8",
+      "on_primary_fixed_variant": "#733237",
+      "on_primary_container": "#682a2f",
+      "surface_container_high": "#ece7e7",
+      "secondary_container": "#f8dcdd",
+      "primary_fixed": "#ffdada",
+      "on_primary": "#ffffff",
+      "on_tertiary_fixed": "#2b1517",
+      "error_container": "#ffdad6",
+      "inverse_on_surface": "#f4f0f0",
+      "tertiary": "#755759",
+      "surface_tint": "#90494e",
+      "on_primary_fixed": "#3b070f",
+      "primary_fixed_dim": "#ffb3b5",
+      "on_surface_variant": "#534343",
+      "outline": "#867373",
+      "surface_container_lowest": "#ffffff",
+      "secondary_fixed": "#f8dcdd",
+      "surface_container": "#f1eded",
+      "outline_variant": "#d8c1c1",
+      "surface_bright": "#fdf8f8",
+      "on_tertiary_container": "#523739",
+      "on_tertiary_fixed_variant": "#5b4042",
+      "secondary": "#6e595a",
+      "error": "#ba1a1a"
+    },
+    "colorVariant": "FIDELITY",
+    "overridePrimaryColor": "#e89296",
+    "overrideSecondaryColor": "#fadedf",
+    "overrideTertiaryColor": "#6b4e50",
+    "overrideNeutralColor": "#fdf8f8",
+    "spacingScale": 2,
+    "typography": {
+      "body-lg": {
+        "fontFamily": "Manrope",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "28px"
+      },
+      "display-lg": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "48px",
+        "fontWeight": "700",
+        "lineHeight": "56px",
+        "letterSpacing": "-0.02em"
+      },
+      "headline-lg-mobile": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "28px",
+        "fontWeight": "600",
+        "lineHeight": "36px"
+      },
+      "body-md": {
+        "fontFamily": "Manrope",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px"
+      },
+      "headline-md": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "lineHeight": "32px"
+      },
+      "headline-lg": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "32px",
+        "fontWeight": "600",
+        "lineHeight": "40px"
+      },
+      "label-md": {
+        "fontFamily": "Manrope",
+        "fontSize": "14px",
+        "fontWeight": "600",
+        "lineHeight": "20px",
+        "letterSpacing": "0.01em"
+      },
+      "label-sm": {
+        "fontFamily": "Manrope",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "lineHeight": "16px"
+      }
+    },
+    "spacing": {
+      "margin-desktop": "64px",
+      "md": "24px",
+      "xs": "4px",
+      "margin-mobile": "16px",
+      "sm": "12px",
+      "lg": "48px",
+      "gutter": "24px",
+      "base": "8px",
+      "xl": "80px"
+    },
+    "headlineFontFamily": "Playfair Display",
+    "bodyFontFamily": "Manrope",
+    "labelFontFamily": "Manrope"
+  },
+  "deviceType": "DESKTOP",
+  "screenType": "DESIGN",
+  "screenMetadata": {
+    "agentType": "PRO_AGENT",
+    "status": "COMPLETE",
+    "displayMode": "HTML"
+  },
+  "designSystem": {
+    "name": "assets/816751de969f4f3bb8243a8df5863a14",
+    "designSystem": {
+      "displayName": "Nurtura Design System",
+      "styleGuidelines": "## Brand & Style\n\nThe design system is anchored in the principles of empathy, care, and professional reliability. Designed for maternity and prenatal health services, the visual language prioritizes a sense of calm and safety. \n\nThe aesthetic style is **Corporate Modern with Tactile influences**. It utilizes a clean, airy layout typical of modern health-tech but softens it with organic transitions and a warm color palette. The interface should feel like a supportive companion—approachable but deeply competent. We use generous whitespace to reduce cognitive load and subtle depth to make the digital experience feel more tangible and human.\n\n## Layout & Spacing\n\nThe layout philosophy is based on a **Fluid-Fixed Hybrid**. Content is contained within a maximum width of 1280px for desktop to ensure comfortable reading lines, while the background and decorative elements bleed to the edges.\n\n*   **Desktop:** 12-column grid with 24px gutters and 64px side margins.\n*   **Tablet:** 8-column grid with 20px gutters and 32px side margins.\n*   **Mobile:** 4-column grid with 16px gutters and 16px side margins.\n\nVertical rhythm follows an 8px baseline. Use larger `lg` and `xl` spacing increments between major sections to create a \"breathing\" effect, reinforcing the calm brand personality.\n\n## Elevation & Depth\n\nVisual hierarchy is established through **Tonal Layers and Soft Ambient Shadows**. Instead of harsh drop shadows, we use multi-layered, diffused shadows with a slight tint of the primary color (#E89296) to make elements appear as if they are gently floating above a soft surface.\n\n*   **Surface Level:** Neutral (#FDF8F8) background.\n*   **Low Elevation:** White cards with a 1px border in Secondary (#FADEDF) and no shadow.\n*   **High Elevation:** White cards with a 15% opacity Primary-tinted shadow (30px blur, 10px offset).\n\nAvoid heavy outlines. Use subtle background shifts to differentiate sections.\n\n## Components\n\n### Buttons\n*   **Primary:** Solid Primary color with white Manrope Medium text. 0.5rem radius. Subtle hover lift (increase shadow depth).\n*   **Secondary:** Secondary color background with Primary color text. No border.\n\n### Input Fields\n*   Soft Neutral background with a 1px Secondary border. On focus, the border transitions to Primary with a soft outer glow. Labels are always placed above the field in Label-MD style.\n\n### Cards\n*   White background with a 1px Secondary border. Use for health stats, appointment cards, and article previews. Header text in Headline-MD.\n\n### Chips & Tags\n*   Pill-shaped. Used for \"Trimester\" labels or \"Topic\" tags. Use Primary-tinted backgrounds (10% opacity) with Primary colored text.\n\n### Progress Bars\n*   Used for pregnancy week tracking. Use a thick 12px track in Secondary with a rounded Primary indicator. Avoid thin, clinical lines.\n\n### Icons\n*   Soft-weighted, rounded line icons (e.g., 2px stroke width). Icons should be monochromatic using the Tertiary or Primary color.",
+      "theme": {
+        "colorMode": "LIGHT",
+        "font": "PLAYFAIR_DISPLAY",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#e89296",
+        "headlineFont": "PLAYFAIR_DISPLAY",
+        "bodyFont": "MANROPE",
+        "labelFont": "MANROPE",
+        "namedColors": {
+          "secondary_fixed": "#f8dcdd",
+          "surface_container": "#f1eded",
+          "secondary_fixed_dim": "#dbc0c1",
+          "on_primary_container": "#682a2f",
+          "on_tertiary": "#ffffff",
+          "surface_dim": "#ddd9d9",
+          "on_tertiary_container": "#523739",
+          "inverse_on_surface": "#f4f0f0",
+          "on_surface": "#1c1b1c",
+          "tertiary_fixed": "#ffdadb",
+          "surface": "#fdf8f8",
+          "primary_fixed_dim": "#ffb3b5",
+          "on_secondary_fixed": "#261819",
+          "tertiary_fixed_dim": "#e4bdbf",
+          "on_secondary_fixed_variant": "#554243",
+          "on_error_container": "#93000a",
+          "tertiary_container": "#c5a1a3",
+          "primary": "#90494e",
+          "outline_variant": "#d8c1c1",
+          "background": "#fdf8f8",
+          "secondary_container": "#f8dcdd",
+          "on_primary": "#ffffff",
+          "surface_container_highest": "#e6e1e1",
+          "on_primary_fixed": "#3b070f",
+          "surface_container_lowest": "#ffffff",
+          "surface_variant": "#e6e1e1",
+          "surface_bright": "#fdf8f8",
+          "on_primary_fixed_variant": "#733237",
+          "on_secondary_container": "#745f60",
+          "on_tertiary_fixed_variant": "#5b4042",
+          "on_tertiary_fixed": "#2b1517",
+          "inverse_surface": "#313030",
+          "on_error": "#ffffff",
+          "secondary": "#6e595a",
+          "on_secondary": "#ffffff",
+          "surface_container_low": "#f7f2f2",
+          "on_background": "#1c1b1c",
+          "error_container": "#ffdad6",
+          "on_surface_variant": "#534343",
+          "error": "#ba1a1a",
+          "outline": "#867373",
+          "surface_container_high": "#ece7e7",
+          "surface_tint": "#90494e",
+          "inverse_primary": "#ffb3b5",
+          "primary_fixed": "#ffdada",
+          "tertiary": "#755759",
+          "primary_container": "#e89296"
+        },
+        "designMd": "---\nname: Nurtura Design System\ncolors:\n  surface: '#fdf8f8'\n  surface-dim: '#ddd9d9'\n  surface-bright: '#fdf8f8'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#f7f2f2'\n  surface-container: '#f1eded'\n  surface-container-high: '#ece7e7'\n  surface-container-highest: '#e6e1e1'\n  on-surface: '#1c1b1c'\n  on-surface-variant: '#534343'\n  inverse-surface: '#313030'\n  inverse-on-surface: '#f4f0f0'\n  outline: '#867373'\n  outline-variant: '#d8c1c1'\n  surface-tint: '#90494e'\n  primary: '#90494e'\n  on-primary: '#ffffff'\n  primary-container: '#e89296'\n  on-primary-container: '#682a2f'\n  inverse-primary: '#ffb3b5'\n  secondary: '#6e595a'\n  on-secondary: '#ffffff'\n  secondary-container: '#f8dcdd'\n  on-secondary-container: '#745f60'\n  tertiary: '#755759'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#c5a1a3'\n  on-tertiary-container: '#523739'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdada'\n  primary-fixed-dim: '#ffb3b5'\n  on-primary-fixed: '#3b070f'\n  on-primary-fixed-variant: '#733237'\n  secondary-fixed: '#f8dcdd'\n  secondary-fixed-dim: '#dbc0c1'\n  on-secondary-fixed: '#261819'\n  on-secondary-fixed-variant: '#554243'\n  tertiary-fixed: '#ffdadb'\n  tertiary-fixed-dim: '#e4bdbf'\n  on-tertiary-fixed: '#2b1517'\n  on-tertiary-fixed-variant: '#5b4042'\n  background: '#fdf8f8'\n  on-background: '#1c1b1c'\n  surface-variant: '#e6e1e1'\ntypography:\n  display-lg:\n    fontFamily: Playfair Display\n    fontSize: 48px\n    fontWeight: '700'\n    lineHeight: 56px\n    letterSpacing: -0.02em\n  headline-lg:\n    fontFamily: Playfair Display\n    fontSize: 32px\n    fontWeight: '600'\n    lineHeight: 40px\n  headline-lg-mobile:\n    fontFamily: Playfair Display\n    fontSize: 28px\n    fontWeight: '600'\n    lineHeight: 36px\n  headline-md:\n    fontFamily: Playfair Display\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  body-lg:\n    fontFamily: Manrope\n    fontSize: 18px\n    fontWeight: '400'\n    lineHeight: 28px\n  body-md:\n    fontFamily: Manrope\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  label-md:\n    fontFamily: Manrope\n    fontSize: 14px\n    fontWeight: '600'\n    lineHeight: 20px\n    letterSpacing: 0.01em\n  label-sm:\n    fontFamily: Manrope\n    fontSize: 12px\n    fontWeight: '500'\n    lineHeight: 16px\nrounded:\n  sm: 0.25rem\n  DEFAULT: 0.5rem\n  md: 0.75rem\n  lg: 1rem\n  xl: 1.5rem\n  full: 9999px\nspacing:\n  base: 8px\n  xs: 4px\n  sm: 12px\n  md: 24px\n  lg: 48px\n  xl: 80px\n  gutter: 24px\n  margin-mobile: 16px\n  margin-desktop: 64px\n---\n\n## Brand & Style\n\nThe design system is anchored in the principles of empathy, care, and professional reliability. Designed for maternity and prenatal health services, the visual language prioritizes a sense of calm and safety. \n\nThe aesthetic style is **Corporate Modern with Tactile influences**. It utilizes a clean, airy layout typical of modern health-tech but softens it with organic transitions and a warm color palette. The interface should feel like a supportive companion—approachable but deeply competent. We use generous whitespace to reduce cognitive load and subtle depth to make the digital experience feel more tangible and human.\n\n## Colors\n\nThe palette is derived from the soft, maternal warmth of the reference image. \n\n*   **Primary (#E89296):** A dusty rose that represents warmth and vitality. Used for primary actions and key brand moments.\n*   **Secondary (#FADEDF):** A pale petal pink used for large surface areas, background washes, and soft accents to maintain a high-key, airy feel.\n*   **Tertiary (#6B4E50):** A muted, warm espresso used for high-contrast text and grounding elements, ensuring accessibility without the harshness of pure black.\n*   **Neutral (#FDF8F8):** A \"warm white\" foundation that prevents the UI from feeling sterile or clinical.\n\nColor application should follow a 60-30-10 distribution to ensure the interface remains light and uncluttered.\n\n## Typography\n\nThis design system uses a sophisticated pairing of **Playfair Display** and **Manrope**. \n\n**Playfair Display** is used for headlines and editorial moments to convey elegance and a \"premium care\" feel. Its high-contrast strokes reflect the sophisticated nature of medical expertise. \n\n**Manrope** provides a functional counterpoint. Its modern, geometric construction ensures high legibility for medical data, instructions, and long-form body copy. It feels approachable and clean. \n\nMaintain ample line height to ensure readability for users who may be experiencing fatigue or stress. Use the Tertiary color for all primary text to maintain a soft visual hierarchy.\n\n## Layout & Spacing\n\nThe layout philosophy is based on a **Fluid-Fixed Hybrid**. Content is contained within a maximum width of 1280px for desktop to ensure comfortable reading lines, while the background and decorative elements bleed to the edges.\n\n*   **Desktop:** 12-column grid with 24px gutters and 64px side margins.\n*   **Tablet:** 8-column grid with 20px gutters and 32px side margins.\n*   **Mobile:** 4-column grid with 16px gutters and 16px side margins.\n\nVertical rhythm follows an 8px baseline. Use larger `lg` and `xl` spacing increments between major sections to create a \"breathing\" effect, reinforcing the calm brand personality.\n\n## Elevation & Depth\n\nVisual hierarchy is established through **Tonal Layers and Soft Ambient Shadows**. Instead of harsh drop shadows, we use multi-layered, diffused shadows with a slight tint of the primary color (#E89296) to make elements appear as if they are gently floating above a soft surface.\n\n*   **Surface Level:** Neutral (#FDF8F8) background.\n*   **Low Elevation:** White cards with a 1px border in Secondary (#FADEDF) and no shadow.\n*   **High Elevation:** White cards with a 15% opacity Primary-tinted shadow (30px blur, 10px offset).\n\nAvoid heavy outlines. Use subtle background shifts to differentiate sections.\n\n## Shapes\n\nThe shape language is organic and friendly. We avoid sharp corners to maintain the \"nurturing\" theme. \n\nStandard components (inputs, buttons, cards) use a **0.5rem (8px)** corner radius. For elements associated with \"community\" or \"personal health,\" such as avatars or featured blog categories, use **Pill-shaped** or fully circular containers. Container edges should feel soft and inviting, never clinical or aggressive.\n\n## Components\n\n### Buttons\n*   **Primary:** Solid Primary color with white Manrope Medium text. 0.5rem radius. Subtle hover lift (increase shadow depth).\n*   **Secondary:** Secondary color background with Primary color text. No border.\n\n### Input Fields\n*   Soft Neutral background with a 1px Secondary border. On focus, the border transitions to Primary with a soft outer glow. Labels are always placed above the field in Label-MD style.\n\n### Cards\n*   White background with a 1px Secondary border. Use for health stats, appointment cards, and article previews. Header text in Headline-MD.\n\n### Chips & Tags\n*   Pill-shaped. Used for \"Trimester\" labels or \"Topic\" tags. Use Primary-tinted backgrounds (10% opacity) with Primary colored text.\n\n### Progress Bars\n*   Used for pregnancy week tracking. Use a thick 12px track in Secondary with a rounded Primary indicator. Avoid thin, clinical lines.\n\n### Icons\n*   Soft-weighted, rounded line icons (e.g., 2px stroke width). Icons should be monochromatic using the Tertiary or Primary color.",
+        "colorVariant": "FIDELITY",
+        "overridePrimaryColor": "#e89296",
+        "overrideSecondaryColor": "#fadedf",
+        "overrideTertiaryColor": "#6b4e50",
+        "overrideNeutralColor": "#fdf8f8",
+        "spacingScale": 2,
+        "typography": {
+          "body-lg": {
+            "fontFamily": "Manrope",
+            "fontSize": "18px",
+            "fontWeight": "400",
+            "lineHeight": "28px"
+          },
+          "headline-lg-mobile": {
+            "fontFamily": "Playfair Display",
+            "fontSize": "28px",
+            "fontWeight": "600",
+            "lineHeight": "36px"
+          },
+          "headline-md": {
+            "fontFamily": "Playfair Display",
+            "fontSize": "24px",
+            "fontWeight": "600",
+            "lineHeight": "32px"
+          },
+          "headline-lg": {
+            "fontFamily": "Playfair Display",
+            "fontSize": "32px",
+            "fontWeight": "600",
+            "lineHeight": "40px"
+          },
+          "display-lg": {
+            "fontFamily": "Playfair Display",
+            "fontSize": "48px",
+            "fontWeight": "700",
+            "lineHeight": "56px",
+            "letterSpacing": "-0.02em"
+          },
+          "label-md": {
+            "fontFamily": "Manrope",
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "lineHeight": "20px",
+            "letterSpacing": "0.01em"
+          },
+          "label-sm": {
+            "fontFamily": "Manrope",
+            "fontSize": "12px",
+            "fontWeight": "500",
+            "lineHeight": "16px"
+          },
+          "body-md": {
+            "fontFamily": "Manrope",
+            "fontSize": "16px",
+            "fontWeight": "400",
+            "lineHeight": "24px"
+          }
+        },
+        "spacing": {
+          "margin-desktop": "64px",
+          "xl": "80px",
+          "gutter": "24px",
+          "base": "8px",
+          "lg": "48px",
+          "sm": "12px",
+          "md": "24px",
+          "margin-mobile": "16px",
+          "xs": "4px"
+        },
+        "headlineFontFamily": "Playfair Display",
+        "bodyFontFamily": "Manrope",
+        "labelFontFamily": "Manrope"
+      }
+    },
+    "version": "1"
+  }
+}

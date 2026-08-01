@@ -1,0 +1,244 @@
+/* Nurtura Health-Tech Design System Tokens - Matched to Stitch Design System */
+
+:root {
+  /* Brand Color Tokens (Dusty Rose Palette from Stitch) */
+  --brand-primary: #90494e;
+  --brand-primary-hover: #78383c;
+  --brand-primary-light: #e89296;
+  --brand-secondary: #f8dcdd;
+  --brand-secondary-hover: #f3c9cb;
+  --brand-tertiary: #755759;
+  --brand-accent: #e89296;
+
+  /* Surface & Background Colors */
+  --bg-app: #fdf8f8;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-variant: #f7f2f2;
+  --bg-soft-blue: #f8dcdd;
+  --bg-soft-green: #e6f4ea;
+  --bg-soft-amber: #fef7e0;
+  --bg-soft-rose: #fce8e6;
+
+  /* Typography Colors */
+  --text-primary: #1c1b1c;
+  --text-secondary: #534343;
+  --text-muted: #867373;
+  --text-inverse: #ffffff;
+  --text-brand: #90494e;
+
+  /* Clinical Status Colors */
+  --risk-low: #10b981;
+  --risk-low-bg: #d1fae5;
+  --risk-moderate: #f59e0b;
+  --risk-moderate-bg: #fef3c7;
+  --risk-high: #ef4444;
+  --risk-high-bg: #fee2e2;
+
+  --status-high-color: #991b1b;
+  --status-high-bg: #fef2f2;
+  --status-flag-color: #9a3412;
+  --status-flag-bg: #fff7ed;
+
+  /* Borders & Shadows */
+  --border-color: #f8dcdd;
+  --border-color-strong: #d8c1c1;
+  --shadow-sm: 0 2px 8px rgba(144, 73, 78, 0.04);
+  --shadow-md: 0 4px 16px rgba(144, 73, 78, 0.08);
+  --shadow-lg: 0 10px 30px rgba(144, 73, 78, 0.12);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Typography Families */
+  --font-family-headline: 'Playfair Display', Georgia, serif;
+  --font-family-body: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+svg {
+  max-width: 100%;
+  max-height: 100%;
+  flex-shrink: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-headline);
+  color: var(--brand-primary);
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.btn {
+  font-family: var(--font-family-body);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1.2rem;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--brand-primary);
+  color: var(--text-inverse);
+  box-shadow: 0 4px 12px rgba(144, 73, 78, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--brand-secondary);
+  color: var(--brand-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--brand-secondary-hover);
+}
+
+.badge {
+  font-family: var(--font-family-body);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.badge-low {
+  background-color: var(--risk-low-bg);
+  color: var(--risk-low);
+}
+
+.badge-moderate {
+  background-color: var(--risk-moderate-bg);
+  color: var(--risk-moderate);
+}
+
+.badge-high {
+  background-color: var(--risk-high-bg);
+  color: var(--risk-high);
+}
+
+.badge-primary {
+  background-color: var(--brand-secondary);
+  color: var(--brand-primary);
+}
+
+/* Modal Overlay Base */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 27, 28, 0.5);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Modal Layout Container */
+.modal-container {
+  width: 100%;
+  max-width: 500px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl, 24px);
+  padding: 2rem;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Form Layout & Field Control Utilities */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-family-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100% !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  padding: 0.75rem 1rem !important;
+  font-family: var(--font-family-body);
+  font-size: 0.95rem !important;
+  line-height: 1.4;
+  color: var(--text-primary);
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-color-strong, #d8c1c1);
+  border-radius: var(--radius-md, 12px) !important;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--brand-primary) !important;
+  box-shadow: 0 0 0 3px rgba(144, 73, 78, 0.15) !important;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.75;
+}

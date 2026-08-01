@@ -1,0 +1,118 @@
+/* Doctor Dashboard CSS */
+
+.doctor-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.doctor-split-view {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .doctor-split-view {
+    grid-template-columns: 360px 1fr;
+  }
+}
+
+/* Patient List Sidebar */
+.patient-list-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.patient-filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.patient-item-row {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-elevated);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.patient-item-row:hover {
+  border-color: var(--brand-primary);
+  transform: translateX(2px);
+}
+
+.patient-item-row.active {
+  border-color: var(--brand-primary);
+  background: var(--bg-soft-blue);
+  box-shadow: var(--shadow-sm);
+}
+
+.patient-meta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Doctor Detail Panel */
+.patient-detail-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.clinical-notes-section {
+  background: var(--bg-surface-elevated);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  border: 1px solid var(--border-color);
+}
+
+.ai-override-box {
+  background: var(--bg-warm-beige);
+  border: 1.5px dashed var(--risk-moderate);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+[data-theme="dark"] .ai-override-box {
+  background: #3B1B04;
+}
+
+/* Doctor Tabs */
+.doctor-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  gap: 1rem;
+}
+
+.doctor-tab-btn {
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 0;
+}
+
+.doctor-tab-btn.active {
+  color: var(--brand-primary);
+  border-bottom-color: var(--brand-primary);
+}

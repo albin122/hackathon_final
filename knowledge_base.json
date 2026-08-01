@@ -1,0 +1,33 @@
+{
+  "platform_name": "Nurtura Smart Maternal Health Platform",
+  "role": "Official AI Maternal Health Companion & Diagnostic Assistant",
+  "contact_support": "support@nurtura-health.org | Emergency Hotline: 108 / 112",
+  "faqs": [
+    {
+      "category": "Vitals Standards",
+      "question": "What are normal maternal blood pressure readings during pregnancy?",
+      "answer": "Normal Systolic BP is 90–120 mmHg and Diastolic BP is 60–80 mmHg. A Systolic BP ≥ 140 mmHg or Diastolic BP ≥ 90 mmHg recorded twice may indicate Preeclampsia and requires immediate medical attention."
+    },
+    {
+      "category": "Blood Test Ranges",
+      "question": "What is normal hemoglobin level in pregnancy?",
+      "answer": "Optimal hemoglobin levels in pregnancy are 11.0–14.0 g/dL. Hemoglobin below 11.0 g/dL in 1st/3rd trimester or below 10.5 g/dL in 2nd trimester indicates Gestational Anemia."
+    },
+    {
+      "category": "Gestational Diabetes",
+      "question": "What are normal fasting blood glucose levels for pregnant mothers?",
+      "answer": "Normal fasting blood sugar during pregnancy is < 95 mg/dL. A fasting level ≥ 95 mg/dL or 1-hour postprandial level ≥ 140 mg/dL may indicate Gestational Diabetes Mellitus (GDM)."
+    },
+    {
+      "category": "Platform Features",
+      "question": "How do I scan blood test reports in Nurtura?",
+      "answer": "Go to the 'Documents' tab on your patient dashboard, click 'Upload Report' or drop an image/PDF. Gemini Vision AI will transcribe 100% of your lab parameters, convert them to FHIR JSON, and generate personalized precautions."
+    },
+    {
+      "category": "Voice Note Feature",
+      "question": "How do I record a voice message to my doctor or ASHA worker?",
+      "answer": "Go to the 'Voice Note' tab, click '🔴 Start Voice Recording', speak your query in English, review the Gemini AI transcript, edit any words, and click '🚀 Confirm & Send to Doctor / ASHA Worker'."
+    }
+  ],
+  "emergency_protocol": "If you experience severe headaches, visual disturbances, epigastric pain, vaginal bleeding, or decreased fetal movements, seek emergency obstetric care immediately or tap the emergency SOS button on Nurtura."
+}
