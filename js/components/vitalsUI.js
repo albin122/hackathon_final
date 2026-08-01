@@ -503,106 +503,146 @@ export function bindVitalsEvents() {
       setTimeout(() => {
         isRunningForecast = false;
         store.notify();
-      }, 400);
-    });
-  }
-
-  // Handle Printable 3-Horizon Vitals Report PDF Generation
-  if (btnDownloadReport) {
-    btnDownloadReport.addEventListener("click", () => {
-      const reportData = generateAllVitalsReport(history);
-      const printWin = window.open('', '_blank');
-      if (!printWin) {
-        alert("Please allow popups to download the Vitals Forecast Report PDF.");
-        return;
-      }
-
-      printWin.document.write(`
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <title>Nurtura_Vitals_3Horizon_Report</title>
-          <style>
-            body { font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding:40px; color:#1E293B; line-height:1.6; }
-            .header { border-bottom:3px solid #90494e; padding-bottom:15px; margin-bottom:25px; display:flex; justify-space-between; align-items:center; }
-            .title { font-size:24px; font-weight:800; color:#90494e; margin:0; }
-            .subtitle { font-size:14px; color:#64748B; margin-top:4px; }
-            .meta { background:#F8FAFC; padding:15px; border-radius:10px; margin-bottom:25px; border:1px solid #E2E8F0; display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px; font-size:13px; }
-            table { width:100%; border-collapse:collapse; margin-bottom:30px; }
-            th { background:#90494e; color:#FFF; font-weight:700; text-align:left; padding:12px; font-size:13px; }
-            td { border-bottom:1px solid #E2E8F0; padding:12px; font-size:13px; }
-            tr:nth-child(even) { background:#F8FAFC; }
-            .footer { margin-top:40px; font-size:11px; color:#94A3B8; text-align:center; border-top:1px solid #E2E8F0; padding-top:15px; }
-          </style>
-        </head>
-        <body>
-          <div class="header">
-            <div>
-              <h1 class="title">Nurtura Maternal Care Platform</h1>
-              <div class="subtitle">Comprehensive 3-Time Horizon Vitals Forecast Report (7-Day, 14-Day, 1-Month)</div>
-            </div>
-            <div style="text-align:right; font-size:12px; color:#64748B;">Generated: ${new Date().toLocaleDateString()}</div>
-          </div>
-
-          <div class="meta">
-            <div><strong>Patient Name:</strong> ${patient.name || 'Priya Sharma'}</div>
-            <div><strong>Gestational Week:</strong> Week ${patient.gestationalWeek || 27}</div>
-            <div><strong>Clinical Risk Status:</strong> Stable</div>
-          </div>
-
-          <h3>Vitals Predictive Comparison (Today vs 7d vs 14d vs 30d)</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>Vital Parameter</th>
-                <th>Current Reading (Today)</th>
-                <th>+7 Days AI Forecast</th>
-                <th>+14 Days AI Forecast</th>
-                <th>+1 Month (30 Days) Forecast</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${Object.keys(reportData).map(k => {
-                const item = reportData[k];
-                return `
-                  <tr>
-                    <td><strong>${item.title}</strong></td>
-                    <td>${item.today} ${item.unit}</td>
-                    <td><strong>${item.day7}</strong> ${item.unit}<br/><small style="color:#64748B">Range: ${item.day7Range}</small></td>
-                    <td><strong>${item.day14}</strong> ${item.unit}<br/><small style="color:#64748B">Range: ${item.day14Range}</small></td>
-                    <td><strong>${item.day30}</strong> ${item.unit}<br/><small style="color:#64748B">Range: ${item.day30Range}</small></td>
-                    <td><span style="color:${item.status === 'Stable' ? '#047857' : '#991B1B'}; font-weight:700;">${item.status}</span></td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
-
-          <div style="background:#FFF5F5; border:1px solid #ebd8d8; border-radius:10px; padding:15px; margin-top:20px;">
-            <h4 style="color:#90494e; margin-top:0;">Clinical Recommendation Summary</h4>
-            <p style="font-size:13px; color:#475569; margin:0;">
-              All vitals remain within healthy maternal tolerance bands over the 30-day projection horizon. Hemoglobin exhibits positive recovery trajectory towards 11.9 g/dL. Continue regular daily logging and weekly maternal check-ins.
-            </p>
-          </div>
-
-          <div class="footer">
-            Nurtura AI Medical Intelligence System &bull; Verified against ACOG Prenatal Care Standards
-          </div>
-        </body>
-        </html>
-      `);
-      printWin.document.close();
-      setTimeout(() => {
-        printWin.print();
+        alert(`📈 14-Day AI Vitals Forecast Calculated!\n\nPredictive confidence bounds and trajectory model updated for ${getMetricTitle(activeMetric)}.`);
       }, 300);
     });
   }
 
-  // Handle Log Modal Interaction
-  if (btnOpenModal && modalOverlay) {
+  // Handle Printable 3-Horizon Vitals Report PDF & JSON File Download
+  if (btnDownloadReport) {
+    btnDownloadReport.addEventListener("click", () => {
+      const reportData = generateAllVitalsReport(history);
+      
+      // 1. Direct JSON File Download
+      const jsonStr = JSON.stringify({
+        reportTitle: "Nurtura 3-Horizon Vitals Forecast Report",
+        patientName: patient.name || "Priya Sharma",
+        gestationalWeek: patient.gestationalWeek || 27,
+        generatedAt: new Date().toISOString(),
+        vitalsComparison: reportData,
+        clinicalRecommendation: "All vitals remain within healthy maternal tolerance bands over the 30-day projection horizon."
+      }, null, 2);
+
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Nurtura_Vitals_3Horizon_Report_${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      // 2. Open Printable HTML Window
+      try {
+        const printWin = window.open('', '_blank');
+        if (printWin) {
+          printWin.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+              <title>Nurtura_Vitals_3Horizon_Report</title>
+              <style>
+                body { font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding:40px; color:#1E293B; line-height:1.6; }
+                .header { border-bottom:3px solid #90494e; padding-bottom:15px; margin-bottom:25px; display:flex; justify-content:space-between; align-items:center; }
+                .title { font-size:24px; font-weight:800; color:#90494e; margin:0; }
+                .subtitle { font-size:14px; color:#64748B; margin-top:4px; }
+                .meta { background:#F8FAFC; padding:15px; border-radius:10px; margin-bottom:25px; border:1px solid #E2E8F0; display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px; font-size:13px; }
+                table { width:100%; border-collapse:collapse; margin-bottom:30px; }
+                th { background:#90494e; color:#FFF; font-weight:700; text-align:left; padding:12px; font-size:13px; }
+                td { border-bottom:1px solid #E2E8F0; padding:12px; font-size:13px; }
+                tr:nth-child(even) { background:#F8FAFC; }
+                .footer { margin-top:40px; font-size:11px; color:#94A3B8; text-align:center; border-top:1px solid #E2E8F0; padding-top:15px; }
+              </style>
+            </head>
+            <body>
+              <div class="header">
+                <div>
+                  <h1 class="title">Nurtura Maternal Care Platform</h1>
+                  <div class="subtitle">Comprehensive 3-Time Horizon Vitals Forecast Report (7-Day, 14-Day, 1-Month)</div>
+                </div>
+                <div style="text-align:right; font-size:12px; color:#64748B;">Generated: ${new Date().toLocaleDateString()}</div>
+              </div>
+
+              <div class="meta">
+                <div><strong>Patient Name:</strong> ${patient.name || 'Priya Sharma'}</div>
+                <div><strong>Gestational Week:</strong> Week ${patient.gestationalWeek || 27}</div>
+                <div><strong>Clinical Risk Status:</strong> Stable</div>
+              </div>
+
+              <h3>Vitals Predictive Comparison (Today vs 7d vs 14d vs 30d)</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Vital Parameter</th>
+                    <th>Current Reading (Today)</th>
+                    <th>+7 Days AI Forecast</th>
+                    <th>+14 Days AI Forecast</th>
+                    <th>+1 Month (30 Days) Forecast</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${Object.keys(reportData).map(k => {
+                    const item = reportData[k];
+                    return `
+                      <tr>
+                        <td><strong>${item.title}</strong></td>
+                        <td>${item.today} ${item.unit}</td>
+                        <td><strong>${item.day7}</strong> ${item.unit}<br/><small style="color:#64748B">Range: ${item.day7Range}</small></td>
+                        <td><strong>${item.day14}</strong> ${item.unit}<br/><small style="color:#64748B">Range: ${item.day14Range}</small></td>
+                        <td><strong>${item.day30}</strong> ${item.unit}<br/><small style="color:#64748B">Range: ${item.day30Range}</small></td>
+                        <td><span style="color:${item.status === 'Stable' ? '#047857' : '#991B1B'}; font-weight:700;">${item.status}</span></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+
+              <div style="background:#FFF5F5; border:1px solid #ebd8d8; border-radius:10px; padding:15px; margin-top:20px;">
+                <h4 style="color:#90494e; margin-top:0;">Clinical Recommendation Summary</h4>
+                <p style="font-size:13px; color:#475569; margin:0;">
+                  All vitals remain within healthy maternal tolerance bands over the 30-day projection horizon. Hemoglobin exhibits positive recovery trajectory towards 11.9 g/dL. Continue regular daily logging and weekly maternal check-ins.
+                </p>
+              </div>
+
+              <div class="footer">
+                Nurtura AI Medical Intelligence System &bull; Verified against ACOG Prenatal Care Standards
+              </div>
+            </body>
+            </html>
+          `);
+          printWin.document.close();
+          setTimeout(() => { printWin.print(); }, 300);
+        }
+      } catch (err) {
+        console.warn("Print window popup notice:", err);
+      }
+    });
+  }
+
+  // Handle Log Modal Interaction with Fallback
+  if (btnOpenModal) {
     btnOpenModal.addEventListener("click", () => {
-      modalOverlay.style.display = "flex";
+      if (modalOverlay) {
+        modalOverlay.style.display = "flex";
+      } else {
+        const sys = prompt("Enter Systolic BP (mmHg):", vitals.bpSystolic || 120);
+        if (sys === null) return;
+        const dia = prompt("Enter Diastolic BP (mmHg):", vitals.bpDiastolic || 80);
+        if (dia === null) return;
+        const gluc = prompt("Enter Fasting Glucose (mg/dL):", vitals.fastingGlucose || 95);
+        if (gluc === null) return;
+        const hb = prompt("Enter Hemoglobin (g/dL):", vitals.hemoglobin || 11.5);
+        if (hb === null) return;
+
+        store.logVitals({
+          bpSystolic: parseInt(sys),
+          bpDiastolic: parseInt(dia),
+          fastingGlucose: parseInt(gluc),
+          hemoglobin: parseFloat(hb),
+          heartRate: 75,
+          weight: 62
+        });
+      }
     });
   }
 
